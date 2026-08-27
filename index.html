@@ -1,16 +1,1781 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modo Carreira Online</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modo Carreira Online</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#07142f;
+    color:#fff;
+}
+
+header{
+    background:linear-gradient(135deg,#06163d,#075ee8);
+    padding:25px;
+    border-bottom:2px solid #1685ff;
+}
+
+header h1{
+    margin:0 0 8px;
+    font-size:30px;
+}
+
+header p{
+    margin:0;
+    color:#d8e8ff;
+}
+
+.layout{
+    display:flex;
+    min-height:calc(100vh - 100px);
+}
+
+.sidebar{
+    width:230px;
+    background:#06122c;
+    padding:18px 12px;
+    border-right:1px solid #12376f;
+}
+
+.menu-btn{
+    width:100%;
+    padding:14px;
+    margin-bottom:7px;
+    border:0;
+    border-radius:10px;
+    background:transparent;
+    color:#dbeaff;
+    text-align:left;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.menu-btn:hover,
+.menu-btn.active{
+    background:#0874ff;
+    color:#fff;
+}
+
+.content{
+    flex:1;
+    padding:25px;
+    max-width:1400px;
+}
+
+.section{
+    display:none;
+}
+
+.section.active{
+    display:block;
+}
+
+.hero{
+    background:linear-gradient(135deg,#0874ff,#1243bd);
+    padding:30px;
+    border-radius:18px;
+    margin-bottom:25px;
+    box-shadow:0 10px 30px #0005;
+}
+
+.hero h2{
+    margin-top:0;
+    font-size:28px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+}
+
+.card{
+    background:#0c2554;
+    border:1px solid #164b91;
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 8px 20px #0003;
+}
+
+.card h3{
+    margin-top:0;
+}
+
+.search{
+    width:100%;
+    padding:15px;
+    border-radius:10px;
+    border:1px solid #2879e8;
+    background:#061936;
+    color:#fff;
+    margin:15px 0 20px;
+    font-size:16px;
+}
+
+button,
+.action{
+    border:0;
+    border-radius:9px;
+    padding:11px 15px;
+    background:#0874ff;
+    color:#fff;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#2990ff;
+}
+
+button.danger{
+    background:#d92d45;
+}
+
+button.green{
+    background:#159447;
+}
+
+button.gray{
+    background:#46536a;
+}
+
+.club{
+    margin-bottom:18px;
+    background:#0b2350;
+    border:1px solid #17509a;
+    border-radius:16px;
+    padding:20px;
+}
+
+.club-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.club h3{
+    margin:0;
+    font-size:22px;
+}
+
+.badge{
+    display:inline-block;
+    background:#0874ff;
+    padding:7px 10px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.players{
+    margin-top:15px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:10px;
+}
+
+.player{
+    background:#071a3a;
+    padding:13px;
+    border-radius:10px;
+    border:1px solid #153b70;
+}
+
+.form{
+    background:#0b2350;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:12px;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #2a5d9d;
+    background:#061936;
+    color:#fff;
+}
+
+textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+label{
+    display:block;
+    font-size:13px;
+    margin-bottom:5px;
+    color:#b9d4ff;
+}
+
+.news{
+    background:#0b2350;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:15px;
+    border:1px solid #174d92;
+}
+
+.news img{
+    max-width:100%;
+    border-radius:12px;
+    margin-top:12px;
+}
+
+.transfer{
+    background:#0b2350;
+    padding:18px;
+    border-radius:14px;
+    margin-bottom:12px;
+    border-left:5px solid #0874ff;
+}
+
+.stat-box{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:12px;
+    margin-top:15px;
+}
+
+.stat{
+    background:#071a3a;
+    padding:15px;
+    border-radius:12px;
+    text-align:center;
+}
+
+.stat strong{
+    display:block;
+    font-size:25px;
+    color:#43a5ff;
+}
+
+.link-card{
+    display:block;
+    text-decoration:none;
+    color:white;
+    background:#0b2350;
+    border:1px solid #1855a0;
+    border-radius:15px;
+    padding:22px;
+    margin-bottom:15px;
+}
+
+.link-card:hover{
+    background:#103268;
+}
+
+.small{
+    color:#9bb8df;
+    font-size:13px;
+}
+
+.empty{
+    padding:25px;
+    text-align:center;
+    background:#0b2350;
+    border-radius:15px;
+    color:#9bb8df;
+}
+
+.community-post{
+    background:#0b2350;
+    border-radius:15px;
+    padding:18px;
+    margin-bottom:15px;
+}
+
+@media(max-width:800px){
+    .layout{display:block}
+    .sidebar{
+        width:100%;
+        display:grid;
+        grid-template-columns:repeat(2,1fr);
+        gap:6px;
+    }
+    .menu-btn{margin:0}
+    .content{padding:15px}
+}
+
+.player-actions{
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+    margin-top:10px;
+}
+.player-actions button{
+    padding:8px 10px;
+    font-size:12px;
+}
+.admin-note{
+    color:#b9d4ff;
+    font-size:13px;
+    margin-top:-8px;
+    margin-bottom:15px;
+}
+
+</style>
 </head>
 
 <body>
-  <h1>🏆 Liga Brasileira</h1>
-  <p>Central de gerenciamento do Modo Carreira Online</p>
 
-  <h2>Bem-vindo!</h2>
-  <p>Site em construção.</p>
+<header>
+    <h1>🏆 Modo Carreira Online</h1>
+    <p>Central de gerenciamento da Liga Brasileira</p>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+<button class="menu-btn active" onclick="abrir('inicio',this)">🏠 Início</button>
+<button class="menu-btn" onclick="abrir('clubes',this)">👥 Clubes</button>
+<button class="menu-btn" onclick="abrir('transferencias',this)">🔄 Transferências</button>
+<button class="menu-btn" onclick="abrir('financas',this)">💰 Finanças</button>
+<button class="menu-btn" onclick="abrir('estatisticas',this)">📊 Estatísticas</button>
+<button class="menu-btn" onclick="abrir('premios',this)">🏆 Prêmios</button>
+<button class="menu-btn" onclick="abrir('noticias',this)">📰 Notícias</button>
+<button class="menu-btn" onclick="abrir('comunidade',this)">👥 Comunidade</button>
+<button class="menu-btn" onclick="abrir('links',this)">🔗 Links</button>
+
+</aside>
+
+<main class="content">
+
+<!-- INÍCIO -->
+<section id="inicio" class="section active">
+
+<div class="hero">
+<h2>Bem-vindo ao Modo Carreira! 👋</h2>
+<p>
+Central de gerenciamento dos clubes, jogadores, transferências,
+finanças, estatísticas, notícias e comunidade.
+</p>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>👥 Clubes</h3>
+<p>Consulte presidentes, técnicos e os elencos.</p>
+</div>
+
+<div class="card">
+<h3>🔄 Transferências</h3>
+<p>Registre compras, vendas e empréstimos.</p>
+</div>
+
+<div class="card">
+<h3>💰 Finanças</h3>
+<p>Controle saldo e folha salarial.</p>
+</div>
+
+<div class="card">
+<h3>📊 Estatísticas</h3>
+<p>Controle gols, assistências e participações.</p>
+</div>
+
+<div class="card">
+<h3>📰 Notícias</h3>
+<p>Acompanhe as notícias do Modo Carreira.</p>
+</div>
+
+<div class="card">
+<h3>👥 Comunidade</h3>
+<p>Espaço para os participantes publicarem.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CLUBES -->
+<section id="clubes" class="section">
+
+<h2>👥 Clubes</h2>
+
+<input
+class="search"
+id="pesquisaClubes"
+placeholder="🔎 Pesquisar clube, presidente, técnico ou jogador..."
+oninput="renderClubes()">
+
+
+
+<div class="form">
+    <h3>⚙️ Gerenciar elenco</h3>
+    <p class="admin-note">Use os botões para adicionar, editar ou excluir jogadores. As alterações ficam salvas neste navegador.</p>
+
+    <div class="form-grid">
+        <div>
+            <label>Clube</label>
+            <select id="jClube"></select>
+        </div>
+        <div>
+            <label>Nome do jogador</label>
+            <input id="jNome" placeholder="Nome do jogador">
+        </div>
+        <div>
+            <label>Posição</label>
+            <input id="jPosicao" placeholder="Ex: CA">
+        </div>
+        <div>
+            <label>Nacionalidade</label>
+            <input id="jNacionalidade" placeholder="Ex: 🇧🇷">
+        </div>
+        <div>
+            <label>Salário</label>
+            <input id="jSalario" placeholder="Ex: €100k">
+        </div>
+    </div>
+
+    <br>
+    <button class="green" onclick="adicionarJogador()">➕ Adicionar jogador</button>
+    <button onclick="editarJogador()">✏️ Editar jogador</button>
+    <button class="danger" onclick="excluirJogador()">🗑️ Excluir jogador</button>
+    <button class="gray" onclick="limparFormularioJogador()">Limpar</button>
+</div>
+
+<div id="listaClubes"></div>
+
+</section>
+
+
+<!-- TRANSFERÊNCIAS -->
+<section id="transferencias" class="section">
+
+<h2>🔄 Transferências</h2>
+
+<div class="form">
+
+<h3>Registrar transferência</h3>
+
+<div class="form-grid">
+
+<div>
+<label>Jogador</label>
+<input id="tJogador" placeholder="Nome do jogador">
+</div>
+
+<div>
+<label>Tipo</label>
+<select id="tTipo">
+<option>Compra</option>
+<option>Venda</option>
+<option>Empréstimo</option>
+<option>Retorno de empréstimo</option>
+</select>
+</div>
+
+<div>
+<label>Clube de origem</label>
+<input id="tOrigem" placeholder="Clube de origem">
+</div>
+
+<div>
+<label>Clube de destino</label>
+<input id="tDestino" placeholder="Clube de destino">
+</div>
+
+<div>
+<label>Valor (€)</label>
+<input id="tValor" placeholder="Ex: 5000000">
+</div>
+
+</div>
+
+<br>
+
+<button onclick="adicionarTransferencia()">➕ Registrar</button>
+
+</div>
+
+<input
+class="search"
+id="pesquisaTransferencias"
+placeholder="🔎 Pesquisar transferência..."
+oninput="renderTransferencias()">
+
+<div id="listaTransferencias"></div>
+
+</section>
+
+
+<!-- FINANÇAS -->
+<section id="financas" class="section">
+
+<h2>💰 Finanças</h2>
+
+<div class="form">
+
+<h3>Atualizar finanças do clube</h3>
+
+<div class="form-grid">
+
+<div>
+<label>Clube</label>
+<input id="fClube" placeholder="Nome do clube">
+</div>
+
+<div>
+<label>Saldo atual (€)</label>
+<input id="fSaldo" placeholder="Ex: 50000000">
+</div>
+
+<div>
+<label>Folha salarial mensal (€)</label>
+<input id="fFolha" placeholder="Ex: 3500000">
+</div>
+
+</div>
+
+<br>
+
+<button onclick="salvarFinanca()">💾 Salvar</button>
+
+</div>
+
+<div id="listaFinancas"></div>
+
+</section>
+
+
+<!-- ESTATÍSTICAS -->
+<section id="estatisticas" class="section">
+
+<h2>📊 Estatísticas</h2>
+
+<div class="form">
+
+<h3>Atualizar jogador</h3>
+
+<div class="form-grid">
+
+<div>
+<label>Jogador</label>
+<input id="sJogador">
+</div>
+
+<div>
+<label>Clube</label>
+<input id="sClube">
+</div>
+
+<div>
+<label>Gols</label>
+<input id="sGols" type="number" value="0">
+</div>
+
+<div>
+<label>Assistências</label>
+<input id="sAssists" type="number" value="0">
+</div>
+
+</div>
+
+<br>
+
+<button onclick="salvarEstatistica()">💾 Salvar estatística</button>
+
+</div>
+
+<div id="listaEstatisticas"></div>
+
+<hr>
+
+<h2>👔 Estatísticas dos Presidentes</h2>
+
+<div class="form">
+
+<div class="form-grid">
+
+<div>
+<label>Presidente</label>
+<input id="pNome">
+</div>
+
+<div>
+<label>Vitórias</label>
+<input id="pVitorias" type="number" value="0">
+</div>
+
+<div>
+<label>Derrotas</label>
+<input id="pDerrotas" type="number" value="0">
+</div>
+
+<div>
+<label>Gols marcados</label>
+<input id="pGM" type="number" value="0">
+</div>
+
+<div>
+<label>Gols sofridos</label>
+<input id="pGS" type="number" value="0">
+</div>
+
+<div>
+<label>Títulos</label>
+<input id="pTitulos" type="number" value="0">
+</div>
+
+</div>
+
+<br>
+
+<button onclick="salvarPresidente()">💾 Salvar</button>
+
+</div>
+
+<div id="listaPresidentes"></div>
+
+</section>
+
+
+<!-- PRÊMIOS -->
+<section id="premios" class="section">
+
+<h2>🏆 Prêmios Individuais</h2>
+
+<div class="form">
+
+<div class="form-grid">
+
+<div>
+<label>Prêmio</label>
+<select id="premioNome">
+<option>Bola de Ouro</option>
+<option>Melhor Treinador</option>
+<option>Melhor Garçom</option>
+<option>Gol Mais Bonito</option>
+<option>Chuteira de Ouro</option>
+</select>
+</div>
+
+<div>
+<label>Vencedor</label>
+<input id="premioVencedor">
+</div>
+
+<div>
+<label>Temporada</label>
+<input id="premioTemporada" placeholder="Ex: Temporada 1">
+</div>
+
+</div>
+
+<br>
+
+<button onclick="salvarPremio()">🏆 Registrar prêmio</button>
+
+</div>
+
+<div id="listaPremios"></div>
+
+</section>
+
+
+<!-- NOTÍCIAS -->
+<section id="noticias" class="section">
+
+<h2>📰 Notícias</h2>
+
+<div class="form">
+
+<h3>Publicar notícia</h3>
+
+<label>Título</label>
+<input id="nTitulo" placeholder="Título da notícia">
+
+<br><br>
+
+<label>Texto</label>
+<textarea id="nTexto" placeholder="Escreva a notícia..."></textarea>
+
+<br>
+
+<label>Imagem — cole o endereço da imagem</label>
+<input id="nImagem" placeholder="https://...">
+
+<br><br>
+
+<button onclick="publicarNoticia()">📰 Publicar</button>
+
+</div>
+
+<div id="listaNoticias"></div>
+
+</section>
+
+
+<!-- COMUNIDADE -->
+<section id="comunidade" class="section">
+
+<h2>👥 Comunidade</h2>
+
+<div class="hero">
+<h2>📢 Espaço da comunidade</h2>
+<p>
+Aqui os participantes poderão publicar comentários,
+informações e imagens relacionadas ao Modo Carreira.
+</p>
+</div>
+
+<div class="form">
+
+<label>Nome</label>
+<input id="cNome" placeholder="Seu nome">
+
+<br><br>
+
+<label>Publicação</label>
+<textarea id="cTexto" placeholder="Escreva sua publicação..."></textarea>
+
+<br>
+
+<label>Imagem — endereço da imagem</label>
+<input id="cImagem" placeholder="https://...">
+
+<br><br>
+
+<button onclick="publicarComunidade()">📢 Publicar</button>
+
+</div>
+
+<div id="listaComunidade"></div>
+
+</section>
+
+
+<!-- LINKS -->
+<section id="links" class="section">
+
+<h2>🔗 Links importantes</h2>
+
+<a class="link-card"
+href="https://www.transfermarkt.com.br/"
+target="_blank">
+
+<h3>🌐 Transfermarkt</h3>
+
+<p>
+Pesquisar jogadores, valores de mercado,
+histórico, nacionalidade e informações dos atletas.
+</p>
+
+</a>
+
+<a class="link-card"
+href="https://copafacil.com/-3yd5e"
+target="_blank">
+
+<h3>🏆 Copa Fácil — Campeonatos</h3>
+
+<p>
+Acesse diretamente os campeonatos,
+classificações, tabelas e resultados.
+</p>
+
+</a>
+
+</section>
+
+</main>
+</div>
+
+
+<script>
+
+/* =========================
+   BANCO DE DADOS LOCAL
+========================= */
+
+const CLUBES_INICIAIS = [{"nome":"Sport Recife","presidente":"L. Souza","tecnico":"João Pereira","salarioTecnico":"€500k","folha":"€1.650.000","jogadores":[{"nome":"Caíque França","posicao":"GL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Davi","posicao":"GL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Tomas Palácios","posicao":"ZG","nacionalidade":"🇦🇷","salario":"€50k"},{"nome":"José Ortiz","posicao":"ZG","nacionalidade":"🇨🇴","salario":"€50k"},{"nome":"Lucas Cunha","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Chico","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"E. Cannavo","posicao":"LD","nacionalidade":"🇦🇷","salario":"€50k"},{"nome":"Claudinho","posicao":"LD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Felipinho","posicao":"LE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Wilian Oliveira","posicao":"VL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Adrian Sanchez","posicao":"VL","nacionalidade":"🇦🇷","salario":"€50k"},{"nome":"Christian Rivera","posicao":"VL","nacionalidade":"🇨🇴","salario":"€50k"},{"nome":"Baldomero Perlaza","posicao":"ML","nacionalidade":"🇨🇴","salario":"€50k"},{"nome":"Murilo Rhikman","posicao":"ML","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Du Queiroz","posicao":"ML","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Fabrício Dominguez","posicao":"ML","nacionalidade":"🇺🇾","salario":"€50k"},{"nome":"Christia Ortiz","posicao":"MA","nacionalidade":"🇦🇷","salario":"€50k"},{"nome":"Chrystian Barletta","posicao":"PD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Jaminton Campaz","posicao":"PD","nacionalidade":"🇨🇴","salario":"€50k"},{"nome":"Luiz Araújo","posicao":"PD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Carlos Alberto","posicao":"PE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Gustavo Maia","posicao":"PE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Zé Roberto","posicao":"CA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Rafael Navarro","posicao":"LE","nacionalidade":"🇧🇷","salario":"€50k"}]},{"nome":"Internacional","presidente":"Drey Silver","tecnico":"Eduardo Coudet","salarioTecnico":"€500k","folha":"€2.800.000","jogadores":[{"nome":"Sérgio Rochet","posicao":"GL","nacionalidade":"🇺🇾","salario":"€100k"},{"nome":"Matheus Cunha","posicao":"GL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Anthoni","posicao":"GL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Gabriel Mercado","posicao":"ZG","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Carlos Izquierdoz","posicao":"ZG","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Juninho","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Felix Torres","posicao":"ZG","nacionalidade":"🇪🇨","salario":"€100k"},{"nome":"Alexandro Bernabei","posicao":"LE","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Matheus Bahia","posicao":"LE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Andres Roman","posicao":"LD","nacionalidade":"🇨🇴","salario":"€100k"},{"nome":"Bruno Gomes","posicao":"VL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Richard","posicao":"LD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Rodrigo Villagra","posicao":"VL","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Thiago Maia","posicao":"VL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Ronaldo","posicao":"VL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Paulinho Paula","posicao":"ML","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Bruno Henrique","posicao":"LD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Alan Patrick","posicao":"MA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Allex","posicao":"MA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Kayky","posicao":"PD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Johan Carbonero","posicao":"PE","nacionalidade":"🇨🇴","salario":"€100k"},{"nome":"Nome","posicao":"PE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Alerrandro","posicao":"CA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Antônio Sanabria","posicao":"CA","nacionalidade":"🇵🇾","salario":"€100k"}]},{"nome":"Atlético Mineiro","presidente":"Alisson Jr","tecnico":"Carlos Vicens","salarioTecnico":"€500k","folha":"€2.800.000","jogadores":[{"nome":"Gabriel Delfin","posicao":"GL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Ruan","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Lyanco","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Davinson Sanchez","posicao":"ZG","nacionalidade":"🇨🇴","salario":"€100k"},{"nome":"Ângelo Preciado","posicao":"LD","nacionalidade":"🇪🇨","salario":"€100k"},{"nome":"Natanael","posicao":"LD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Rubens","posicao":"LE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Renan Lodi","posicao":"LE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Alan Franco","posicao":"VL","nacionalidade":"🇪🇨","salario":"€100k"},{"nome":"Evertton Araujo","posicao":"VL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Aníbal Moreno","posicao":"VL","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Patrick Silva","posicao":"VL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Alexsander","posicao":"ML","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Tomas Perez","posicao":"ML","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Igor Gomes","posicao":"ML","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Reinier","posicao":"MA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Matheus Gonçalves","posicao":"MD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Matheus Sávio","posicao":"ME","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Alan Minda","posicao":"PD","nacionalidade":"🇪🇨","salario":"€100k"},{"nome":"Tomas Cuello","posicao":"PE","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Mateo Cassierra","posicao":"CA","nacionalidade":"🇨🇴","salario":"€100k"},{"nome":"Thiago Borbas","posicao":"CA","nacionalidade":"🇺🇾","salario":"€100k"},{"nome":"Ener Valência","posicao":"CA","nacionalidade":"🇪🇨","salario":"€100k"}]},{"nome":"Bragantino","presidente":"João Victor","tecnico":"Thorsten Fink","salarioTecnico":"€500k","folha":"€2.800.000","jogadores":[{"nome":"Volpi","posicao":"GL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Cleiton","posicao":"GL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Gustavo Marques","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Pedro Henrique","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Ibanez","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Guzman Rodriguez","posicao":"ZG","nacionalidade":"🇺🇾","salario":"€100k"},{"nome":"Jose Hurtado","posicao":"LD","nacionalidade":"🇨🇴","salario":"€100k"},{"nome":"Agustin Sant Anna","posicao":"LD","nacionalidade":"🇺🇾","salario":"€100k"},{"nome":"Juninho Capixaba","posicao":"LE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Alix","posicao":"LE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Gabriel","posicao":"VL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Fabinho","posicao":"VL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Ignacio Sosa","posicao":"MC","nacionalidade":"🇺🇾","salario":"€100k"},{"nome":"Eric Ramires","posicao":"ML","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Gustavinho","posicao":"MA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Rodriguinho","posicao":"MA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Henry Mosqueira","posicao":"PD","nacionalidade":"🇨🇴","salario":"€100k"},{"nome":"Jose Herrera","posicao":"PD","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Lucas Barbosa","posicao":"PE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Vinicinho","posicao":"PE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Sasha","posicao":"SA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Isidro Pitta","posicao":"CA","nacionalidade":"🇵🇾","salario":"€100k"},{"nome":"G. Plata","posicao":"CA","nacionalidade":"🇪🇨","salario":"€100k"}]},{"nome":"Juventude","presidente":"Alailson","tecnico":"Vasco Seabra","salarioTecnico":"€500k","folha":"€1.650.000","jogadores":[{"nome":"Gustavo","posicao":"GL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Ruan Carneiro","posicao":"GL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Abner","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Rodrigo Sam","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Wilker Angel","posicao":"ZG","nacionalidade":"🇻🇪","salario":"€50k"},{"nome":"Abner","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Ewerthon","posicao":"LD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Reginaldo Lopes","posicao":"LD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Marcelo Hermes","posicao":"LE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Alan Ruschel","posicao":"LE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Kelvi","posicao":"VL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Mandaca","posicao":"ML","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Dudu Vieira","posicao":"ML","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Peixoto","posicao":"ML","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Lucas Fernandes","posicao":"MA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Nenê","posicao":"MA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Rafael Bilu","posicao":"PD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Petterson","posicao":"PE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Giovanny","posicao":"PE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Gabriel Talliari","posicao":"SA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Ronie Carrillo","posicao":"CA","nacionalidade":"🇪🇨","salario":"€50k"},{"nome":"Gilberto","posicao":"CA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Matheus Babi","posicao":"CA","nacionalidade":"🇧🇷","salario":"€50k"}]},{"nome":"Botafogo","presidente":"Jarllan","tecnico":"Carlos Cuesta","salarioTecnico":"€500k","folha":"€2.800.000","jogadores":[{"nome":"Raul","posicao":"GL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Léo Linck","posicao":"GL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Ferraresi","posicao":"ZG","nacionalidade":"🇻🇪","salario":"€100k"},{"nome":"Caio Valle","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Gabriel Justino","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Mateo Ponte","posicao":"LD","nacionalidade":"🇺🇾","salario":"€100k"},{"nome":"Vitinho","posicao":"LD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Alex Telles","posicao":"LE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Fernando Marçal","posicao":"LE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Allan","posicao":"VL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Edenilson","posicao":"VL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Danilo","posicao":"ML","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Cristian Medina","posicao":"ML","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Álvaro Montoro","posicao":"MA","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Santiago Rodrigues","posicao":"MA","nacionalidade":"🇺🇾","salario":"€100k"},{"nome":"Evander","posicao":"MA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Nathan Fernandes","posicao":"PD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Lucas Villalba","posicao":"PD","nacionalidade":"🇺🇾","salario":"€100k"},{"nome":"Samuel Lino","posicao":"PE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Matheus Martins","posicao":"PE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Jordan Barrera","posicao":"SA","nacionalidade":"🇨🇴","salario":"€100k"},{"nome":"Artur Cabral","posicao":"CA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Chris Ramos","posicao":"CA","nacionalidade":"🇪🇸","salario":"€100k"}]},{"nome":"São Paulo","presidente":"Léo Costa","tecnico":"Xisco Munoz","salarioTecnico":"€500k","folha":"€2.800.000","jogadores":[{"nome":"Rafael","posicao":"GL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Coronel","posicao":"GL","nacionalidade":"🇵🇾","salario":"€100k"},{"nome":"Rafael Toloi","posicao":"ZG","nacionalidade":"🇮🇹","salario":"€100k"},{"nome":"Arboleda","posicao":"ZG","nacionalidade":"🇪🇨","salario":"€100k"},{"nome":"Domingos Duarte","posicao":"ZG","nacionalidade":"🇵🇹","salario":"€100k"},{"nome":"Sabino","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Wendell","posicao":"LD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Enzo Dias","posicao":"LD","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Iago Borduchi","posicao":"LE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Lucas Ramon","posicao":"LE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Erick Pulgar","posicao":"VL","nacionalidade":"🇨🇱","salario":"€100k"},{"nome":"Guido Rodriguez","posicao":"VL","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Pablo Maia","posicao":"ML","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Marcos Antônio","posicao":"ML","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Damian Bobadilla","posicao":"MA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Cauly","posicao":"MA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Ferreira","posicao":"PD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Alisson","posicao":"PD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Lucas Moura","posicao":"PE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Vitor Sa","posicao":"PE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Arthur","posicao":"SA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Caleri","posicao":"CA","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Luciano","posicao":"CA","nacionalidade":"🇧🇷","salario":"€100k"}]},{"nome":"Santos","presidente":"Erick Bruno","tecnico":"Rui Borges","salarioTecnico":"€500k","folha":"€2.800.000","jogadores":[{"nome":"Gabriel Brazão","posicao":"GL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Diógenes","posicao":"GL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Lucas Verissimo","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Adonis Farias","posicao":"ZG","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Luan Peres","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Zé Ivaldo","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Igor Vinicius","posicao":"LD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Mayke","posicao":"LD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Gonzalo Escobar","posicao":"LE","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Vinícius Lira","posicao":"LE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Leandro Paredes","posicao":"VL","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Willian Arão","posicao":"VL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"João Schmidt","posicao":"VL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Gabriel Menino","posicao":"ML","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Zé Rafael","posicao":"ML","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Beijamin Rollheiser","posicao":"MA","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Gabriel Bontempo","posicao":"MA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Álvaro Barreal","posicao":"ME","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Moisés","posicao":"PE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Sebastian Villa","posicao":"PE","nacionalidade":"🇨🇴","salario":"€100k"},{"nome":"Neymar Jr","posicao":"SA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Rony","posicao":"CA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Gabriel Barbosa","posicao":"CA","nacionalidade":"🇧🇷","salario":"€100k"}]},{"nome":"Corinthians","presidente":"Wallyson","tecnico":"Tiago Margarido","salarioTecnico":"€500k","folha":"€2.800.000","jogadores":[{"nome":"Hugo Souza","posicao":"GL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Matheus Donelli","posicao":"GL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"André Ramalho","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Léo Ortiz","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Gustavo Henrique","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Gabriel Paulista","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Pedro Milans","posicao":"LD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Matheuzinho","posicao":"LD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Hugo","posicao":"LE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Matheus Bidu","posicao":"LE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Matheus Pereira","posicao":"VL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Allan","posicao":"VL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Ranielli","posicao":"VL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Alex Santana","posicao":"ML","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Charles","posicao":"ML","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"André Carrilho","posicao":"MA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Breno Bidon","posicao":"MA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Rodrigo Garro","posicao":"MA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Kaio Cesar","posicao":"PD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Vitinho","posicao":"PE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Memphis Depay","posicao":"SA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Guilherme","posicao":"CA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Yuri Alberto","posicao":"CA","nacionalidade":"🇧🇷","salario":"€100k"}]},{"nome":"EC Bahia","presidente":"João Davi","tecnico":"Francesco Farioli","salarioTecnico":"€500k","folha":"€2.800.000","jogadores":[{"nome":"Ronaldo","posicao":"GL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Ramos Mingo","posicao":"ZG","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Kanu","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"David Duarta","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Ramon Gomez","posicao":"LD","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"José Guilherme","posicao":"LE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Luciano Juba","posicao":"LE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Nicolas Acevedo","posicao":"VL","nacionalidade":"🇺🇾","salario":"€100k"},{"nome":"Caio Alexandre","posicao":"ML","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Jean Lucas","posicao":"ML","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Erick","posicao":"ML","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Rodrigo Nestor","posicao":"ML","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Everton Ribeiro","posicao":"MD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Mateus Castro","posicao":"MD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Michel Araujo","posicao":"PD","nacionalidade":"🇺🇾","salario":"€100k"},{"nome":"Erick Pulga","posicao":"PD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Christian Oliveira","posicao":"PD","nacionalidade":"🇺🇾","salario":"€100k"},{"nome":"Mateo Samabria","posicao":"PE","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Ruan Pablo","posicao":"PE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Ademir","posicao":"PE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Soteldo","posicao":"PE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Willian José","posicao":"CA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Dell","posicao":"CA","nacionalidade":"🇧🇷","salario":"€100k"}]},{"nome":"Fortaleza","presidente":"Bruno Lopes","tecnico":"Hugo Broos","salarioTecnico":"€500k","folha":"€1.650.000","jogadores":[{"nome":"João Ricardo","posicao":"GL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Vinícius Silvestre","posicao":"GL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Magrão","posicao":"GL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Yerri Mina","posicao":"ZG","nacionalidade":"🇨🇴","salario":"€50k"},{"nome":"David Luiz","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Neris","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Yago Pikachu","posicao":"LD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Paulinho","posicao":"LD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Richard","posicao":"LE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Ze Welison","posicao":"VL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"João Costa","posicao":"VL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Lucas Sasha","posicao":"VL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Rodrigo Santos","posicao":"ML","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Bruninho","posicao":"ML","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Matheus Rosseto","posicao":"ML","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Kauan Rodrigues","posicao":"MA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Lucas Prior","posicao":"MA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Dimas Filho","posicao":"MA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Kevin Amdrade","posicao":"MA","nacionalidade":"🇻🇪","salario":"€50k"},{"nome":"Pedro Henrique","posicao":"PD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Allanzinho","posicao":"PE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Deyverson","posicao":"CA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Nathan","posicao":"CA","nacionalidade":"🇧🇷","salario":"€50k"}]},{"nome":"Vitória","presidente":"Nicolas Lopes","tecnico":"Petit","salarioTecnico":"€500k","folha":"€1.650.000","jogadores":[{"nome":"Lucas Arcanjo","posicao":"GL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Gabriel Vasconcelos","posicao":"GL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Riccieli","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Camutanga","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Edu","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Emanuel Britez","posicao":"ZG","nacionalidade":"🇦🇷","salario":"€50k"},{"nome":"Jamerson","posicao":"LE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Ramon","posicao":"LE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Gonzalo Montiel","posicao":"LD","nacionalidade":"🇦🇷","salario":"€50k"},{"nome":"Walace","posicao":"VL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Ruben Ismael","posicao":"VL","nacionalidade":"🇵🇹","salario":"€50k"},{"nome":"Caíque Gonçalves","posicao":"VL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Gabriel Baralhas","posicao":"MLG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Emmanuel Martinez","posicao":"MAT","nacionalidade":"🇦🇷","salario":"€50k"},{"nome":"Matheuzinho","posicao":"MAT","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Tomas Pochettino","posicao":"MAT","nacionalidade":"🇦🇷","salario":"€50k"},{"nome":"Jorge Carrascal","posicao":"MAT","nacionalidade":"🇨🇴","salario":"€50k"},{"nome":"Erick","posicao":"PD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Marinho","posicao":"PD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Osvaldo","posicao":"PE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Lucas Silva","posicao":"PE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Fabri","posicao":"CA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Renato Kayzer","posicao":"CA","nacionalidade":"🇧🇷","salario":"€50k"}]},{"nome":"Cruzeiro","presidente":"Aleck Vinícius","tecnico":"Gabriel Milito","salarioTecnico":"€500k","folha":"€2.800.000","jogadores":[{"nome":"Cassio","posicao":"GL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Otávio","posicao":"GL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"João Marcelo","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Jonathan Jesus","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Fabrico Bruno","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Lucas Villalba","posicao":"ZG","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Fagner","posicao":"LD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Willian","posicao":"LD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Kauã Moraes","posicao":"LD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Lucas Romero","posicao":"VL","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Matheus Henrique","posicao":"ML","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Gerson","posicao":"ML","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Lucas Silva","posicao":"ML","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Matheus Pereira","posicao":"MA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Marquinhos","posicao":"PD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Gabriel Pec","posicao":"PD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Felipe Anderson","posicao":"PE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Keny Arroyo","posicao":"PD","nacionalidade":"🇪🇨","salario":"€100k"},{"nome":"Bruno Rodrigues","posicao":"PE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Kaique Kenji","posicao":"PE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Kaio Jorge","posicao":"CA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Leo ceara","posicao":"CA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Neiser Villareal","posicao":"CA","nacionalidade":"🇨🇴","salario":"€100k"}]},{"nome":"Grêmio","presidente":"Vinícius Marques","tecnico":"Chiquinho Conde","salarioTecnico":"€500k","folha":"€2.800.000","jogadores":[{"nome":"Augustin Rossi","posicao":"GL","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Weverton","posicao":"GL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Fabian Balbuena","posicao":"ZG","nacionalidade":"🇵🇾","salario":"€100k"},{"nome":"Walter Kannemann","posicao":"ZG","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Wagner Leonardo","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Gustavo Martins","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Luis Eduardo","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Erick Noriega","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Marcos Rocha","posicao":"LD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"João Pedro","posicao":"LD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Marlon","posicao":"LE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Milton Delgado","posicao":"VL","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Dodi","posicao":"VL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Thiaguinho","posicao":"MA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Mathias Villasanti","posicao":"MLG","nacionalidade":"🇵🇾","salario":"€100k"},{"nome":"Miguel Monsalve","posicao":"MA","nacionalidade":"🇨🇴","salario":"€100k"},{"nome":"Riquelme Freitas","posicao":"MA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Willian","posicao":"PE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Gabriel Mec","posicao":"PE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Matheus Nascimento","posicao":"CA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Amuzu","posicao":"PE","nacionalidade":"🇧🇪","salario":"€100k"},{"nome":"Carlos Vinicius","posicao":"CA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Martins Braitwhaite","posicao":"CA","nacionalidade":"🇩🇰","salario":"€100k"}]},{"nome":"Ceará","presidente":"Vitor Silva","tecnico":"Albert Riera","salarioTecnico":"€500k","folha":"€1.650.000","jogadores":[{"nome":"Bruno Ferreira","posicao":"GL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Richard","posicao":"GL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Edson Ferreira","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Luiz Otávio","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Eder Ferreira","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Marllon","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Bruno Tubarão","posicao":"LD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Rafael Ramos","posicao":"LD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Nicolas","posicao":"LE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Richardson","posicao":"VL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Fabinho","posicao":"VL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Moscardo","posicao":"VL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Schelotto","posicao":"MA","nacionalidade":"🇦🇷","salario":"€50k"},{"nome":"Matheus Araújo","posicao":"MA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Lourenço","posicao":"MA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Thales Magno","posicao":"PD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Angel Romero","posicao":"PD","nacionalidade":"🇵🇾","salario":"€50k"},{"nome":"Yairo Moreno","posicao":"PE","nacionalidade":"🇨🇴","salario":"€50k"},{"nome":"Cannobio","posicao":"PE","nacionalidade":"🇺🇾","salario":"€50k"},{"nome":"Lucas Pratto","posicao":"CA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Alexis Cuello","posicao":"CA","nacionalidade":"🇦🇷","salario":"€50k"},{"nome":"Guerrero","posicao":"CA","nacionalidade":"🇵🇪","salario":"€50k"},{"nome":"Jorge Recalde","posicao":"CA","nacionalidade":"🇨🇱","salario":"€50k"}]},{"nome":"Vasco da Gama","presidente":"Zacky Yuki","tecnico":"Alexandre Gama","salarioTecnico":"€500k","folha":"€2.800.000","jogadores":[{"nome":"Léo Jardim","posicao":"GL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Robert Renan","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Carlos Cuesta","posicao":"ZG","nacionalidade":"🇨🇴","salario":"€100k"},{"nome":"Lucas Freitas","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Paulo Henrique","posicao":"LD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Puma Rodriguez","posicao":"LD","nacionalidade":"🇺🇾","salario":"€100k"},{"nome":"Lucas Piton","posicao":"LE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Cuiabano","posicao":"LE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Hugo Moura","posicao":"VL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Santiago Sosa","posicao":"VL","nacionalidade":"🇦🇷","salario":"€100k"},{"nome":"Jair","posicao":"VL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Cauan Barros","posicao":"VL","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Matheus Cocão","posicao":"ML","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Tchê Tchê","posicao":"ML","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Thiago Mendes","posicao":"ML","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Yago Felipe","posicao":"ML","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Andrés Gomes","posicao":"PD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Adson","posicao":"PD","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"David","posicao":"PE","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Nuno Moreira","posicao":"PE","nacionalidade":"🇵🇹","salario":"€100k"},{"nome":"Paulinho","posicao":"SA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Brenner","posicao":"CA","nacionalidade":"🇧🇷","salario":"€100k"},{"nome":"Facundo Colidio","posicao":"CA","nacionalidade":"🇦🇷","salario":"€100k"}]},{"nome":"Chapecoense","presidente":"Sebastião","tecnico":"Joan Buruk","salarioTecnico":"€500k","folha":"€1.650.000","jogadores":[{"nome":"Anderson","posicao":"GL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Rafael Santos","posicao":"GL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Kauan Faria","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Victor Caetano","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"João Paulo","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Eduardo Doma","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Rafael Thyere","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Everton","posicao":"LD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Bruno Pacheco","posicao":"LE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Mancha","posicao":"LE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Bruno Matias","posicao":"VL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"David Antunes","posicao":"ML","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Rafael Cavalheira","posicao":"ML","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Camilo","posicao":"ML","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Giovani Augusto","posicao":"MA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Robert Conceição","posicao":"MA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Raphael Veiga","posicao":"MA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Rubens","posicao":"PD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Dylan Barrero","posicao":"PE","nacionalidade":"🇨🇴","salario":"€50k"},{"nome":"Marcinho","posicao":"PE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Alexis Sanchez","posicao":"CA","nacionalidade":"🇨🇱","salario":"€50k"},{"nome":"Yannick Bolasie","posicao":"CA","nacionalidade":"🇨🇩","salario":"€50k"},{"nome":"Neto Pessoa","posicao":"CA","nacionalidade":"🇧🇷","salario":"€50k"}]},{"nome":"Coritiba","presidente":"Daniel Santos","tecnico":"Stefano Cusin","salarioTecnico":"€500k","folha":"€1.650.000","jogadores":[{"nome":"Pedro Morisco","posicao":"GL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Benassi","posicao":"GL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Jacy","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Maicon","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Rodrigo Moledo","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Tiago Coser","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Tinga","posicao":"LD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Ayrton Lucas","posicao":"LE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Bruno Melo","posicao":"LE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Felipe Jonatan","posicao":"LE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Thiago Santos","posicao":"VL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Fernando Sobral","posicao":"ML","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Sebastian Gomez","posicao":"ML","nacionalidade":"🇨🇴","salario":"€50k"},{"nome":"Vini Paulista","posicao":"ML","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Gustavo","posicao":"MA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Josué","posicao":"MA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Lucas Ronier","posicao":"PD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Gabriel Silva","posicao":"PD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Keno","posicao":"PE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Joaquin Lavega","posicao":"PE","nacionalidade":"🇺🇾","salario":"€50k"},{"nome":"Breno Lopes","posicao":"PE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Pedro Rocha","posicao":"PE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Rodrigo Rodrigues","posicao":"CA","nacionalidade":"🇧🇷","salario":"€50k"}]},{"nome":"Mirassol","presidente":"Cauê Anselmo","tecnico":"Paul Put","salarioTecnico":"€500k","folha":"€1.650.000","jogadores":[{"nome":"Walter","posicao":"GL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Muralha","posicao":"GL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Thomazella","posicao":"GL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"João Victor","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Lucas Oliveiras","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Daniel Borges","posicao":"LD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Victor Luis","posicao":"LE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Japa","posicao":"ML","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Neto Moura","posicao":"ML","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Wallison","posicao":"ML","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Denilson","posicao":"ML","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"José Aldo","posicao":"MA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Shaylon","posicao":"MA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Carlos Eduardo","posicao":"MA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Chico Kim","posicao":"MA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Alesson","posicao":"PD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Fernandinho","posicao":"PE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Negueba","posicao":"PE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Carlos Eduardo","posicao":"PE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Everton Cebolinha","posicao":"PE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Edson Carioca","posicao":"SA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"André Luis","posicao":"CA","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Miguel Merentiel","posicao":"CA","nacionalidade":"🇺🇾","salario":"€50k"}]},{"nome":"Athletico-PR","presidente":"Fernando","tecnico":"Beccacece","salarioTecnico":"€500k","folha":"€1.650.000","jogadores":[{"nome":"Santos","posicao":"GL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Bento","posicao":"GL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Léo Pelé","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Carlos Terán","posicao":"ZG","nacionalidade":"🇨🇴","salario":"€50k"},{"nome":"Juan Felipe Aguirre","posicao":"ZG","nacionalidade":"🇨🇴","salario":"€50k"},{"nome":"Arthur Dias","posicao":"ZG","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Lucas Esquivel","posicao":"LE","nacionalidade":"🇦🇷","salario":"€50k"},{"nome":"Léo Derik","posicao":"LE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Gastón Benavidez","posicao":"LD","nacionalidade":"🇦🇷","salario":"€50k"},{"nome":"Dudu","posicao":"LD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Juan Portilla","posicao":"VL","nacionalidade":"🇨🇴","salario":"€50k"},{"nome":"Luiz Gustavo","posicao":"VL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Felipinho","posicao":"VL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Jádson","posicao":"VL","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Bruno Zapelli","posicao":"MA","nacionalidade":"🇦🇷","salario":"€50k"},{"nome":"Alejandro García","posicao":"MA","nacionalidade":"🇨🇴","salario":"€50k"},{"nome":"Malcom","posicao":"PD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Julimar","posicao":"PE","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Kerwin Vargas","posicao":"PE","nacionalidade":"🇨🇴","salario":"€50k"},{"nome":"Stiven Mendoza","posicao":"PD","nacionalidade":"🇨🇴","salario":"€50k"},{"nome":"Leozinho","posicao":"PD","nacionalidade":"🇧🇷","salario":"€50k"},{"nome":"Kevin Viveros","posicao":"CA","nacionalidade":"🇨🇴","salario":"€50k"},{"nome":"Renan Peixoto","posicao":"CA","nacionalidade":"🇧🇷","salario":"€50k"}]}];
+
+const VERSAO_CLUBES = "2026-08-27-20-clubes";
+let clubes;
+
+if(localStorage.getItem("mco_clubes_versao") !== VERSAO_CLUBES){
+    clubes = JSON.parse(JSON.stringify(CLUBES_INICIAIS));
+    localStorage.setItem("mco_clubes", JSON.stringify(clubes));
+    localStorage.setItem("mco_clubes_versao", VERSAO_CLUBES);
+}else{
+    clubes = JSON.parse(localStorage.getItem("mco_clubes")) || [];
+}
+
+let transferencias =
+JSON.parse(localStorage.getItem("mco_transferencias")) || [];
+
+let financas =
+JSON.parse(localStorage.getItem("mco_financas")) || [];
+
+let estatisticas =
+JSON.parse(localStorage.getItem("mco_estatisticas")) || [];
+
+let presidentes =
+JSON.parse(localStorage.getItem("mco_presidentes")) || [];
+
+let premios =
+JSON.parse(localStorage.getItem("mco_premios")) || [];
+
+let noticias =
+JSON.parse(localStorage.getItem("mco_noticias")) || [];
+
+let comunidade =
+JSON.parse(localStorage.getItem("mco_comunidade")) || [];
+
+
+/* =========================
+   NAVEGAÇÃO
+========================= */
+
+function abrir(id,botao){
+
+    document.querySelectorAll(".section")
+    .forEach(x=>x.classList.remove("active"));
+
+    document.getElementById(id)
+    .classList.add("active");
+
+    document.querySelectorAll(".menu-btn")
+    .forEach(x=>x.classList.remove("active"));
+
+    botao.classList.add("active");
+
+    if(id==="clubes") renderClubes();
+    if(id==="transferencias") renderTransferencias();
+    if(id==="financas") renderFinancas();
+    if(id==="estatisticas"){
+        renderEstatisticas();
+        renderPresidentes();
+    }
+    if(id==="premios") renderPremios();
+    if(id==="noticias") renderNoticias();
+    if(id==="comunidade") renderComunidade();
+}
+
+
+/* =========================
+   CLUBES
+========================= */
+
+function escaparHTML(valor){
+    return String(valor ?? "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+}
+
+function salvarClubes(){
+    localStorage.setItem("mco_clubes",JSON.stringify(clubes));
+    localStorage.setItem("mco_clubes_versao",VERSAO_CLUBES);
+}
+
+function preencherSelectClubes(){
+    let select=document.getElementById("jClube");
+    if(!select) return;
+
+    let atual=select.value;
+    select.innerHTML=clubes.map((c,i)=>
+        `<option value="${i}">${escaparHTML(c.nome)}</option>`
+    ).join("");
+
+    if(clubes.length){
+        select.value=(atual!=="" && clubes[Number(atual)]) ? atual : "0";
+    }
+}
+
+function limparFormularioJogador(){
+    document.getElementById("jNome").value="";
+    document.getElementById("jPosicao").value="";
+    document.getElementById("jNacionalidade").value="";
+    document.getElementById("jSalario").value="";
+}
+
+function dadosFormularioJogador(){
+    return {
+        nome:document.getElementById("jNome").value.trim(),
+        posicao:document.getElementById("jPosicao").value.trim(),
+        nacionalidade:document.getElementById("jNacionalidade").value.trim(),
+        salario:document.getElementById("jSalario").value.trim()
+    };
+}
+
+function adicionarJogador(){
+    let indice=Number(document.getElementById("jClube").value);
+    let dados=dadosFormularioJogador();
+
+    if(!clubes[indice]){
+        alert("Selecione um clube.");
+        return;
+    }
+    if(!dados.nome){
+        alert("Informe o nome do jogador.");
+        return;
+    }
+
+    clubes[indice].jogadores=clubes[indice].jogadores||[];
+    clubes[indice].jogadores.push(dados);
+    salvarClubes();
+    limparFormularioJogador();
+    renderClubes();
+    alert("Jogador adicionado com sucesso.");
+}
+
+function editarJogador(indiceClube,indiceJogador){
+    // Se chamado pelo botão do jogador, usa os índices enviados.
+    // Se chamado pelo formulário, procura o jogador pelo nome no clube escolhido.
+    if(indiceClube===undefined){
+        indiceClube=Number(document.getElementById("jClube").value);
+        let nome=document.getElementById("jNome").value.trim().toLowerCase();
+        indiceJogador=(clubes[indiceClube]?.jogadores||[]).findIndex(
+            j=>String(j.nome||"").toLowerCase()===nome
+        );
+    }
+
+    let jogador=clubes[indiceClube]?.jogadores?.[indiceJogador];
+
+    if(!jogador){
+        alert("Não encontrei esse jogador nesse clube. Digite o nome atual exatamente como aparece.");
+        return;
+    }
+
+    if(arguments.length===2){
+        document.getElementById("jClube").value=String(indiceClube);
+        document.getElementById("jNome").value=jogador.nome||"";
+        document.getElementById("jPosicao").value=jogador.posicao||"";
+        document.getElementById("jNacionalidade").value=jogador.nacionalidade||"";
+        document.getElementById("jSalario").value=jogador.salario||"";
+        window._jogadorEditando={clube:indiceClube,jogador:indiceJogador};
+        return;
+    }
+
+    let dados=dadosFormularioJogador();
+    if(!dados.nome){
+        alert("Informe o nome do jogador.");
+        return;
+    }
+
+    clubes[indiceClube].jogadores[indiceJogador]=dados;
+    salvarClubes();
+    limparFormularioJogador();
+    window._jogadorEditando=null;
+    renderClubes();
+    alert("Jogador editado com sucesso.");
+}
+
+function confirmarEdicao(){
+    let alvo=window._jogadorEditando;
+    if(!alvo) return false;
+
+    let dados=dadosFormularioJogador();
+    if(!dados.nome){
+        alert("Informe o nome do jogador.");
+        return true;
+    }
+
+    clubes[alvo.clube].jogadores[alvo.jogador]=dados;
+    salvarClubes();
+    limparFormularioJogador();
+    window._jogadorEditando=null;
+    renderClubes();
+    alert("Jogador editado com sucesso.");
+    return true;
+}
+
+function excluirJogador(indiceClube,indiceJogador){
+    if(indiceClube===undefined){
+        indiceClube=Number(document.getElementById("jClube").value);
+        let nome=document.getElementById("jNome").value.trim().toLowerCase();
+        indiceJogador=(clubes[indiceClube]?.jogadores||[]).findIndex(
+            j=>String(j.nome||"").toLowerCase()===nome
+        );
+    }
+
+    let jogador=clubes[indiceClube]?.jogadores?.[indiceJogador];
+    if(!jogador){
+        alert("Não encontrei esse jogador nesse clube.");
+        return;
+    }
+
+    if(!confirm(`Excluir ${jogador.nome} do ${clubes[indiceClube].nome}?`)) return;
+
+    clubes[indiceClube].jogadores.splice(indiceJogador,1);
+    salvarClubes();
+    limparFormularioJogador();
+    renderClubes();
+}
+
+function renderClubes(){
+
+    let busca =
+    document.getElementById("pesquisaClubes")
+    ?.value.toLowerCase() || "";
+
+    let lista=document.getElementById("listaClubes");
+
+    preencherSelectClubes();
+
+    let filtrados=clubes.map((c,index)=>({c,index})).filter(item=>{
+
+        let c=item.c;
+        let texto=
+        `${c.nome} ${c.presidente} ${c.tecnico}
+        ${(c.jogadores||[]).map(j=>j.nome).join(" ")}`
+        .toLowerCase();
+
+        return texto.includes(busca);
+    });
+
+    if(!filtrados.length){
+
+        lista.innerHTML=
+        `<div class="empty">
+        Nenhum clube cadastrado ainda.
+        </div>`;
+
+        return;
+    }
+
+    lista.innerHTML=filtrados.map(item=>{
+
+        let c=item.c;
+        let indiceClube=item.index;
+
+        return `
+        <div class="club">
+
+            <div class="club-head">
+
+                <div>
+                    <h3>⚽ ${escaparHTML(c.nome)}</h3>
+                    <p>👔 Presidente: <b>${escaparHTML(c.presidente||"Não informado")}</b></p>
+                    <p>🧠 Técnico: <b>${escaparHTML(c.tecnico||"Não informado")}</b> • ${escaparHTML(c.salarioTecnico||"€500k")}</p>
+                    <p>💵 Folha salarial: <b>${escaparHTML(c.folha||"Não informada")}</b></p>
+                </div>
+
+                <span class="badge">
+                    ${(c.jogadores||[]).length}/23 jogadores
+                </span>
+
+            </div>
+
+            <div class="players">
+
+            ${(c.jogadores||[]).length
+            ? c.jogadores.map((j,indiceJogador)=>`
+
+                <div class="player">
+
+                    <b>⚽ ${escaparHTML(j.nome)}</b>
+
+                    <div class="small">
+                        ${escaparHTML(j.posicao||"Posição não informada")}
+                    </div>
+
+                    <div class="small">
+                        🌎 ${escaparHTML(j.nacionalidade||"Nacionalidade não informada")}
+                    </div>
+
+                    <div class="small">
+                        💰 Salário:
+                        ${escaparHTML(j.salario||"Não informado")}
+                    </div>
+
+                    <div class="player-actions">
+                        <button onclick="editarJogador(${indiceClube},${indiceJogador})">✏️ Editar</button>
+                        <button class="danger" onclick="excluirJogador(${indiceClube},${indiceJogador})">🗑️ Excluir</button>
+                    </div>
+
+                </div>
+
+            `).join("")
+
+            : `<div class="empty">
+                Nenhum jogador cadastrado.
+               </div>`}
+
+            </div>
+
+        </div>
+        `;
+    }).join("");
+}
+
+// O botão "Editar jogador" do formulário primeiro carrega os dados.
+// Se o usuário já clicou em editar um jogador, o segundo clique salva a alteração.
+const _editarJogadorOriginal=editarJogador;
+editarJogador=function(){
+    if(window._jogadorEditando){
+        return confirmarEdicao();
+    }
+    return _editarJogadorOriginal();
+};
+
+
+/* =========================
+   TRANSFERÊNCIAS
+========================= */
+
+function adicionarTransferencia(){
+
+    let t={
+        jogador:document.getElementById("tJogador").value,
+        tipo:document.getElementById("tTipo").value,
+        origem:document.getElementById("tOrigem").value,
+        destino:document.getElementById("tDestino").value,
+        valor:document.getElementById("tValor").value,
+        data:new Date().toLocaleDateString("pt-BR")
+    };
+
+    if(!t.jogador){
+        alert("Informe o jogador.");
+        return;
+    }
+
+    transferencias.unshift(t);
+
+    localStorage.setItem(
+        "mco_transferencias",
+        JSON.stringify(transferencias)
+    );
+
+    document.getElementById("tJogador").value="";
+    document.getElementById("tOrigem").value="";
+    document.getElementById("tDestino").value="";
+    document.getElementById("tValor").value="";
+
+    renderTransferencias();
+}
+
+
+function renderTransferencias(){
+
+    let busca=
+    document.getElementById("pesquisaTransferencias")
+    ?.value.toLowerCase() || "";
+
+    let lista=document.getElementById("listaTransferencias");
+
+    let filtradas=transferencias.filter(t=>
+        `${t.jogador} ${t.tipo} ${t.origem} ${t.destino}`
+        .toLowerCase()
+        .includes(busca)
+    );
+
+    if(!filtradas.length){
+
+        lista.innerHTML=
+        `<div class="empty">
+        Nenhuma transferência registrada.
+        </div>`;
+
+        return;
+    }
+
+    lista.innerHTML=filtradas.map((t,index)=>`
+
+        <div class="transfer">
+
+            <h3>🔄 ${t.jogador}</h3>
+
+            <p>
+            <b>${t.tipo}</b> —
+            ${t.origem||"—"} ➜
+            ${t.destino||"—"}
+            </p>
+
+            <p>💰 ${t.valor||"Valor não informado"}</p>
+
+            <span class="small">
+            ${t.data}
+            </span>
+
+            <br><br>
+
+            <button
+            class="danger"
+            onclick="removerTransferencia(${transferencias.indexOf(t)})">
+            🗑️ Excluir
+            </button>
+
+        </div>
+
+    `).join("");
+}
+
+
+function removerTransferencia(i){
+
+    if(!confirm("Excluir esta transferência?")) return;
+
+    transferencias.splice(i,1);
+
+    localStorage.setItem(
+        "mco_transferencias",
+        JSON.stringify(transferencias)
+    );
+
+    renderTransferencias();
+}
+
+
+/* =========================
+   FINANÇAS
+========================= */
+
+function salvarFinanca(){
+
+    let clube=document.getElementById("fClube").value;
+
+    if(!clube){
+        alert("Informe o clube.");
+        return;
+    }
+
+    let existente=financas.find(
+        f=>f.clube.toLowerCase()===clube.toLowerCase()
+    );
+
+    let dados={
+        clube:clube,
+        saldo:document.getElementById("fSaldo").value,
+        folha:document.getElementById("fFolha").value
+    };
+
+    if(existente){
+        Object.assign(existente,dados);
+    }else{
+        financas.push(dados);
+    }
+
+    localStorage.setItem(
+        "mco_financas",
+        JSON.stringify(financas)
+    );
+
+    renderFinancas();
+}
+
+
+function renderFinancas(){
+
+    let lista=document.getElementById("listaFinancas");
+
+    if(!financas.length){
+
+        lista.innerHTML=
+        `<div class="empty">
+        Nenhuma informação financeira cadastrada.
+        </div>`;
+
+        return;
+    }
+
+    lista.innerHTML=financas.map((f,i)=>`
+
+        <div class="card">
+
+            <h3>💰 ${f.clube}</h3>
+
+            <div class="stat-box">
+
+                <div class="stat">
+                    <strong>${f.saldo||"€ 0"}</strong>
+                    Saldo
+                </div>
+
+                <div class="stat">
+                    <strong>${f.folha||"€ 0"}</strong>
+                    Folha salarial
+                </div>
+
+            </div>
+
+            <br>
+
+            <button
+            class="danger"
+            onclick="removerFinanca(${i})">
+            🗑️ Excluir
+            </button>
+
+        </div>
+
+    `).join("");
+}
+
+
+function removerFinanca(i){
+
+    if(!confirm("Excluir os dados financeiros?")) return;
+
+    financas.splice(i,1);
+
+    localStorage.setItem(
+        "mco_financas",
+        JSON.stringify(financas)
+    );
+
+    renderFinancas();
+}
+
+
+/* =========================
+   ESTATÍSTICAS
+========================= */
+
+function salvarEstatistica(){
+
+    let nome=document.getElementById("sJogador").value;
+
+    if(!nome){
+        alert("Informe o jogador.");
+        return;
+    }
+
+    let dados={
+        jogador:nome,
+        clube:document.getElementById("sClube").value,
+        gols:Number(document.getElementById("sGols").value)||0,
+        assistencias:Number(document.getElementById("sAssists").value)||0
+    };
+
+    dados.participacoes=dados.gols+dados.assistencias;
+
+    let existente=estatisticas.find(
+        e=>e.jogador.toLowerCase()===nome.toLowerCase()
+    );
+
+    if(existente){
+        Object.assign(existente,dados);
+    }else{
+        estatisticas.push(dados);
+    }
+
+    localStorage.setItem(
+        "mco_estatisticas",
+        JSON.stringify(estatisticas)
+    );
+
+    renderEstatisticas();
+}
+
+
+function renderEstatisticas(){
+
+    let lista=document.getElementById("listaEstatisticas");
+
+    if(!estatisticas.length){
+
+        lista.innerHTML=
+        `<div class="empty">
+        Nenhuma estatística cadastrada.
+        </div>`;
+
+        return;
+    }
+
+    let ordenadas=[...estatisticas]
+    .sort((a,b)=>b.participacoes-a.participacoes);
+
+    lista.innerHTML=ordenadas.map((e,i)=>`
+
+        <div class="card">
+
+            <h3>
+            ${i+1}º — ⚽ ${e.jogador}
+            </h3>
+
+            <p>🏟️ ${e.clube||"Clube não informado"}</p>
+
+            <div class="stat-box">
+
+                <div class="stat">
+                    <strong>${e.gols}</strong>
+                    Gols
+                </div>
+
+                <div class="stat">
+                    <strong>${e.assistencias}</strong>
+                    Assistências
+                </div>
+
+                <div class="stat">
+                    <strong>${e.participacoes}</strong>
+                    Participações
+                </div>
+
+            </div>
+
+        </div>
+
+    `).join("");
+}
+
+
+/* =========================
+   PRESIDENTES
+========================= */
+
+function salvarPresidente(){
+
+    let nome=document.getElementById("pNome").value;
+
+    if(!nome){
+        alert("Informe o presidente.");
+        return;
+    }
+
+    let dados={
+        nome:nome,
+        vitorias:Number(document.getElementById("pVitorias").value)||0,
+        derrotas:Number(document.getElementById("pDerrotas").value)||0,
+        gm:Number(document.getElementById("pGM").value)||0,
+        gs:Number(document.getElementById("pGS").value)||0,
+        titulos:Number(document.getElementById("pTitulos").value)||0
+    };
+
+    let existente=presidentes.find(
+        p=>p.nome.toLowerCase()===nome.toLowerCase()
+    );
+
+    if(existente){
+        Object.assign(existente,dados);
+    }else{
+        presidentes.push(dados);
+    }
+
+    localStorage.setItem(
+        "mco_presidentes",
+        JSON.stringify(presidentes)
+    );
+
+    renderPresidentes();
+}
+
+
+function renderPresidentes(){
+
+    let lista=document.getElementById("listaPresidentes");
+
+    if(!presidentes.length){
+
+        lista.innerHTML=
+        `<div class="empty">
+        Nenhum presidente cadastrado.
+        </div>`;
+
+        return;
+    }
+
+    lista.innerHTML=presidentes.map(p=>`
+
+        <div class="card">
+
+            <h3>👔 ${p.nome}</h3>
+
+            <div class="stat-box">
+
+                <div class="stat">
+                    <strong>${p.vitorias}</strong>
+                    Vitórias
+                </div>
+
+                <div class="stat">
+                    <strong>${p.derrotas}</strong>
+                    Derrotas
+                </div>
+
+                <div class="stat">
+                    <strong>${p.gm}</strong>
+                    Gols marcados
+                </div>
+
+                <div class="stat">
+                    <strong>${p.gs}</strong>
+                    Gols sofridos
+                </div>
+
+                <div class="stat">
+                    <strong>${p.titulos}</strong>
+                    Títulos
+                </div>
+
+            </div>
+
+        </div>
+
+    `).join("");
+}
+
+
+/* =========================
+   PRÊMIOS
+========================= */
+
+function salvarPremio(){
+
+    let vencedor=document.getElementById("premioVencedor").value;
+
+    if(!vencedor){
+        alert("Informe o vencedor.");
+        return;
+    }
+
+    premios.unshift({
+
+        premio:document.getElementById("premioNome").value,
+        vencedor:vencedor,
+        temporada:document.getElementById("premioTemporada").value
+
+    });
+
+    localStorage.setItem(
+        "mco_premios",
+        JSON.stringify(premios)
+    );
+
+    document.getElementById("premioVencedor").value="";
+
+    renderPremios();
+}
+
+
+function renderPremios(){
+
+    let lista=document.getElementById("listaPremios");
+
+    if(!premios.length){
+
+        lista.innerHTML=
+        `<div class="empty">
+        Nenhum prêmio registrado.
+        </div>`;
+
+        return;
+    }
+
+    lista.innerHTML=premios.map((p,i)=>`
+
+        <div class="card">
+
+            <h3>🏆 ${p.premio}</h3>
+
+            <p>
+            🥇 <b>${p.vencedor}</b>
+            </p>
+
+            <p class="small">
+            ${p.temporada||"Temporada não informada"}
+            </p>
+
+            <button
+            class="danger"
+            onclick="removerPremio(${i})">
+            🗑️ Excluir
+            </button>
+
+        </div>
+
+    `).join("");
+}
+
+
+function removerPremio(i){
+
+    premios.splice(i,1);
+
+    localStorage.setItem(
+        "mco_premios",
+        JSON.stringify(premios)
+    );
+
+    renderPremios();
+}
+
+
+/* =========================
+   NOTÍCIAS
+========================= */
+
+function publicarNoticia(){
+
+    let titulo=document.getElementById("nTitulo").value;
+
+    if(!titulo){
+        alert("Digite o título.");
+        return;
+    }
+
+    noticias.unshift({
+
+        titulo:titulo,
+        texto:document.getElementById("nTexto").value,
+        imagem:document.getElementById("nImagem").value,
+        data:new Date().toLocaleString("pt-BR")
+
+    });
+
+    localStorage.setItem(
+        "mco_noticias",
+        JSON.stringify(noticias)
+    );
+
+    document.getElementById("nTitulo").value="";
+    document.getElementById("nTexto").value="";
+    document.getElementById("nImagem").value="";
+
+    renderNoticias();
+}
+
+
+function renderNoticias(){
+
+    let lista=document.getElementById("listaNoticias");
+
+    if(!noticias.length){
+
+        lista.innerHTML=
+        `<div class="empty">
+        Nenhuma notícia publicada.
+        </div>`;
+
+        return;
+    }
+
+    lista.innerHTML=noticias.map((n,i)=>`
+
+        <article class="news">
+
+            <h2>📰 ${n.titulo}</h2>
+
+            <p>${n.texto||""}</p>
+
+            ${n.imagem
+            ? `<img src="${n.imagem}" alt="Imagem da notícia">`
+            : ""}
+
+            <p class="small">${n.data}</p>
+
+            <button
+            class="danger"
+            onclick="removerNoticia(${i})">
+            🗑️ Excluir
+            </button>
+
+        </article>
+
+    `).join("");
+}
+
+
+function removerNoticia(i){
+
+    noticias.splice(i,1);
+
+    localStorage.setItem(
+        "mco_noticias",
+        JSON.stringify(noticias)
+    );
+
+    renderNoticias();
+}
+
+
+/* =========================
+   COMUNIDADE
+========================= */
+
+function publicarComunidade(){
+
+    let nome=document.getElementById("cNome").value;
+
+    if(!nome){
+        alert("Informe seu nome.");
+        return;
+    }
+
+    comunidade.unshift({
+
+        nome:nome,
+        texto:document.getElementById("cTexto").value,
+        imagem:document.getElementById("cImagem").value,
+        data:new Date().toLocaleString("pt-BR")
+
+    });
+
+    localStorage.setItem(
+        "mco_comunidade",
+        JSON.stringify(comunidade)
+    );
+
+    document.getElementById("cTexto").value="";
+    document.getElementById("cImagem").value="";
+
+    renderComunidade();
+}
+
+
+function renderComunidade(){
+
+    let lista=document.getElementById("listaComunidade");
+
+    if(!comunidade.length){
+
+        lista.innerHTML=
+        `<div class="empty">
+        A comunidade ainda não publicou nada.
+        </div>`;
+
+        return;
+    }
+
+    lista.innerHTML=comunidade.map((p,i)=>`
+
+        <div class="community-post">
+
+            <h3>👤 ${p.nome}</h3>
+
+            <p>${p.texto||""}</p>
+
+            ${p.imagem
+            ? `<img src="${p.imagem}"
+                    style="max-width:100%;border-radius:12px">`
+            : ""}
+
+            <p class="small">${p.data}</p>
+
+        </div>
+
+    `).join("");
+}
+
+
+/* =========================
+   INICIALIZAÇÃO
+========================= */
+
+renderClubes();
+
+</script>
+
 </body>
 </html>
